@@ -32,7 +32,7 @@ public class Main : UserMod2 {
   /// <summary>
   /// Neutronium Dust element (added by Rocketry Expanded mod).
   /// </summary>
-  public static readonly Lazy<Element?> NeutroniumDust = new Lazy<Element?>(() => {
+  public static readonly Lazy<Element?> NeutroniumDust = new(() => {
     var result = ElementLoader.elements.FindNeutroniumDust();
     Log.Info(
       result != null
@@ -52,7 +52,7 @@ public class Main : UserMod2 {
   /// However, other Neutronium masses are possible through sandbox or mods,
   /// (or in future game versions), so it's best to calculate and track each tile individually.  
   /// </remarks>
-  private static readonly Dictionary<Int32, Single> DigTimes = new Dictionary<Int32, Single>();
+  private static readonly Dictionary<Int32, Single> DigTimes = new();
 
   /// <summary>
   /// (Re)read the settings every time the game is loaded,
@@ -64,16 +64,6 @@ public class Main : UserMod2 {
     SettingsService.ClearCache();
     DigTimes.Clear();
   }
-
-  /// <summary>
-  /// Make Neutronium diggable.   
-  /// </summary>
-  [HarmonyPatch(typeof(Diggable), nameof(Diggable.Undiggable)), HarmonyPostfix]
-  public static void Undiggable(Element e, ref Boolean __result) {
-    if (e.IsNeutronium())
-      __result = false;
-  }
-
 
   /// <summary>
   /// Make dig time calculations work.
