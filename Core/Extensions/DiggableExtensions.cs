@@ -8,5 +8,5 @@ public static class DiggableExtensions {
     Grid.Element[dig.Cell()];
 
   public static Boolean IsNeutronium(this Diggable dig) =>
-    dig.Element().IsNeutronium();
+    dig.GetTargetElement().IsNeutronium();
 }
