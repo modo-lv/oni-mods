@@ -57,7 +57,7 @@ public class Main : UserMod2 {
   /// <summary>
   /// (Re)read the settings every time the game is loaded,
   /// to allow for a direct (config file edit) updates without having to go through the main menu,
-  /// as well as the normal GUI approach. 
+  /// as well as the normal GUI approach. '
   /// </summary>
   [HarmonyPatch(typeof(SaveLoader), "OnSpawn"), HarmonyPostfix]
   public static void OnSaveGameLoad() {
@@ -68,8 +68,10 @@ public class Main : UserMod2 {
   /// <summary>Make Neutronium diggable.</summary>
   [HarmonyPatch(typeof(Diggable), nameof(Diggable.Undiggable)), HarmonyPostfix]
   public static void Undiggable(Element e, ref Boolean __result) {
-    if (e.IsNeutronium())
+    if (e.IsNeutronium()) { 
       __result = false;
+      Log.Debug("Suppressed 'undigabble' marker for Neutronium.");
+    }
   }
 
   /// <summary>
@@ -157,6 +159,7 @@ public class Main : UserMod2 {
 
       // Use Obsidian's hardness for dig skill determination.
       __instance.Element().hardness = Obsidian.Element().hardness;
+      Log.Debug("Set Diggable.OnSpawn target hardness to Obsidian");
     }
 
 
@@ -168,6 +171,7 @@ public class Main : UserMod2 {
       __instance.WorkTimeRemaining = __instance.workTime;
       // Skill requirement has been determined, restore hardness to original
       __instance.Element().hardness = Unobtanium.Element().hardness;
+      Log.Debug("Restored Diggable.OnSpawn target hardness to Neutronium");
     }
 
   }
