@@ -1,0 +1,14 @@
+﻿<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Demolish Neutronium: Release" type="BatchConfigurationType" factoryName="Batch">
+    <module name="rider.module" />
+    <option name="INTERPRETER_OPTIONS" value="" />
+    <option name="WORKING_DIRECTORY" value="" />
+    <option name="PARENT_ENVS" value="true" />
+    <option name="SCRIPT_NAME" value="./deploy.bat" />
+    <option name="PARAMETERS" value="Modo.DemolishNeutronium -release" />
+    <method v="2">
+      <option name="CleanProject" default="false" projectName="Modo.DemolishNeutronium" projectPath="$PROJECT_DIR$/Modo.DemolishNeutronium/Modo.DemolishNeutronium.csproj" />
+      <option name="Build" default="false" projectName="Modo.DemolishNeutronium" projectPath="$PROJECT_DIR$/Modo.DemolishNeutronium/Modo.DemolishNeutronium.csproj" />
+    </method>
+  </configuration>
+</component>
