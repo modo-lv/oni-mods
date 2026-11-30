@@ -84,7 +84,7 @@ public class Main : UserMod2 {
 
     static void Prefix(Diggable.DigTargetInfo digTargetInfo, ref Diggable __instance) {
       var element = __instance.GetTargetElement();
-      if (element.IsNeutronium()) return;
+      if (!element.IsNeutronium()) return;
 
       var cell = __instance.Cell();
       if (DigTimes.Get(cell, Single.MaxValue) < Single.MaxValue) return;
