@@ -65,7 +65,6 @@ public class Main : UserMod2 {
     DigTimes.Clear();
   }
 
-  /// <summary>Make Neutronium diggable.</summary>
   [HarmonyPatch(typeof(Diggable), nameof(Diggable.Undiggable)), HarmonyPostfix]
   public static void Undiggable(Element e, ref Boolean __result) {
     if (e.IsNeutronium()) { 
@@ -85,22 +84,20 @@ public class Main : UserMod2 {
   class GetApproximateDigTime {
 
     static void Prefix(Diggable.DigTargetInfo digTargetInfo, ref Diggable __instance) {
-      var element = __instance.GetTargetElement();
-      if (!element.IsNeutronium()) return;
-
       var cell = __instance.Cell();
+      if (!cell.Element().IsNeutronium()) return;
+
       if (DigTimes.Get(cell, Single.MaxValue) < Single.MaxValue) return;
       Log.Debug($"Dig time for cell {cell} (mass: {Grid.Mass[cell]}) not calculated yet, " +
                 $"setting hardness to that of Obsidian.");
-      element.hardness = Obsidian.Element().hardness;
+      cell.Element().hardness = Obsidian.Element().hardness;
     }
 
 
     static void Postfix(Diggable.DigTargetInfo digTargetInfo, ref Diggable __instance, ref Single __result) {
-      var element = __instance.GetTargetElement();
-      if (!element.IsNeutronium()) return;
-
       var cell = __instance.Cell();
+      if (!cell.Element().IsNeutronium()) return;
+
       if (DigTimes.Get(cell, Single.MaxValue) < Single.MaxValue) {
         __result = DigTimes[cell];
         Log.Debug($"Dig time for cell {cell} already known: {__result}");
@@ -108,7 +105,7 @@ public class Main : UserMod2 {
         DigTimes[cell] = __result *= Settings.DigTimeMultiplier;
         Log.Debug(
           $"Dig time for cell {cell} calculated to {__result}, restoring Neutronium hardness.");
-        element.hardness = Unobtanium.Element().hardness;
+        cell.Element().hardness = Unobtanium.Element().hardness;
       }
     }
   }
@@ -157,7 +154,7 @@ public class Main : UserMod2 {
     static void Prefix(ref Diggable __instance) {
       if (!__instance.IsNeutronium()) return;
 
-      // Use Obsidian's hardness for dig skill determination.
+      // Use Obsidian's hardness for dig skill determination (and to prevent instant cancel)
       __instance.Element().hardness = Obsidian.Element().hardness;
       Log.Debug("Set Diggable.OnSpawn target hardness to Obsidian");
     }
