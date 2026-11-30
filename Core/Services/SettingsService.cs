@@ -16,7 +16,7 @@ public class SettingsService<TSettings> where TSettings : class, new() {
     this.ClearCache();
   }
 
-  public void ClearCache() => this.Cached = new Lazy<TSettings>();
+  public void ClearCache() => this.Cached = new Lazy<TSettings>(this.Load);
 
   /// <summary>Load mod settings, creating if necessary.</summary>
   public TSettings Load() =>
