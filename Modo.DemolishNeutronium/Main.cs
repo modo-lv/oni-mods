@@ -65,6 +65,13 @@ public class Main : UserMod2 {
     DigTimes.Clear();
   }
 
+  /// <summary>Make Neutronium diggable.</summary>
+  [HarmonyPatch(typeof(Diggable), nameof(Diggable.Undiggable)), HarmonyPostfix]
+  public static void Undiggable(Element e, ref Boolean __result) {
+    if (e.IsNeutronium())
+      __result = false;
+  }
+
   /// <summary>
   /// Make dig time calculations work.
   /// </summary>
