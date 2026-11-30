@@ -8,6 +8,7 @@
     <option name="PARAMETERS" value="Modo.DemolishNeutronium" />
     <method v="2">
       <option name="RunConfigurationTask" enabled="true" run_configuration_name="Kill ONI" run_configuration_type="BatchConfigurationType" />
+      <option name="CleanProject" default="false" projectName="Modo.DemolishNeutronium" projectPath="$PROJECT_DIR$/Modo.DemolishNeutronium/Modo.DemolishNeutronium.csproj" />
       <option name="Build" default="false" projectName="Modo.DemolishNeutronium" projectPath="$PROJECT_DIR$/Modo.DemolishNeutronium/Modo.DemolishNeutronium.csproj" />
     </method>
   </configuration>
